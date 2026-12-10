@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Harry Guiracoche</title>
+  <meta name="description" content="Projects by Harry Guiracoche">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <nav>
     <a href="/" class="logo">harrygnyc</a>
     <ul>
-        
       <li><a href="about.html">about</a></li>
       <li><a href="projects.html">projects</a></li>
       <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
@@ -21,12 +21,263 @@
     </ul>
   </nav>
 
-  <section class="page">
+  <section class="page page-projects">
     <h2>Projects</h2>
-    <p class="sub">// things I've built</p>
-    <div class="empty">coming soon</div>
+    <p class="sub">Things I've built.</p>
+
+    <article class="project-card">
+      <div class="card-top">
+        <div class="project-media shot">
+          <img src="images/mta-map.webp" alt="Live station map with subway stops and stop information" loading="lazy">
+        </div>
+        <div class="project-body">
+          <p class="project-meta">Personal project &middot; April 2025</p>
+          <h3>MTA Subway Optimization</h3>
+          <p>An operations tool for NYC subway service alerts, built end to end on Palantir Foundry and AIP. Live MTA feeds run through a data pipeline into a structured data model, which powers a dashboard for supervisors to track disruptions and assign contractors, and a second one for contractors to respond on the ground.</p>
+          <ul class="tags">
+            <li>Palantir Foundry</li>
+            <li>AIP</li>
+            <li>Data pipelines</li>
+            <li>LLMs</li>
+            <li>Geospatial</li>
+          </ul>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="more-mta">
+            <span class="label">Show details</span><span class="chev" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="more" id="more-mta">
+        <div class="more-inner">
+          <div class="gallery">
+            <figure>
+              <a href="images/mta-supervisor.webp" target="_blank" rel="noopener"><img src="images/mta-supervisor.webp" alt="Supervisor dashboard" loading="lazy"></a>
+              <figcaption><strong>Supervisor Dashboard</strong>Monitors city-wide service alerts, maps disruptions, and assigns contractors with AI-based tools, combining map layers, alert filters and deployment logic in one view.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/mta-contractor.webp" target="_blank" rel="noopener"><img src="images/mta-contractor.webp" alt="Contractor dashboard" loading="lazy"></a>
+              <figcaption><strong>Contractor Dashboard</strong>Gives on-ground workers their active alerts, assignment status and severity in real time, so they can respond fast during service changes.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/mta-pipeline.webp" target="_blank" rel="noopener"><img src="images/mta-pipeline.webp" alt="Data pipeline graph" loading="lazy"></a>
+              <figcaption><strong>Service Alert &amp; Route Data Pipeline</strong>Cleans, merges and structures MTA real-time feeds with static station and route data, using LLM-based classification and geospatial joins to link alerts to stops and worker actions.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/mta-lineage.webp" target="_blank" rel="noopener"><img src="images/mta-lineage.webp" alt="Data lineage graph" loading="lazy"></a>
+              <figcaption><strong>Data Lineage &amp; Object Modeling</strong>Maps the full lineage for alerts, operators and routes, turning raw MTA data into usable objects like Service Alert, Contractor and Stop.</figcaption>
+            </figure>
+          </div>
+          <div class="project-links">
+            <a href="https://www.linkedin.com/in/harry-guiracoche-37220b176/details/projects/" target="_blank" rel="noopener">View on LinkedIn &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="card-top">
+        <div class="project-media">
+          <picture>
+            <source srcset="images/swen340-board.webp" type="image/webp">
+            <img src="images/swen340-board.png" alt="3D render of the MIDI player: an STM32 Nucleo board wired to a breadboard with an LED, push button and buzzer" loading="lazy">
+          </picture>
+        </div>
+        <div class="project-body">
+          <p class="project-meta">SWEN 340 &middot; RIT &middot; Fall 2026</p>
+          <h3>MIDI Player on an STM32</h3>
+          <p>A MIDI player written in register-level C (no HAL) on an STM32 Nucleo-L476RG. It reads real MIDI files stored in memory and plays them through a buzzer, including chords from several tracks at once.</p>
+          <ul class="tags">
+            <li>C</li>
+            <li>STM32</li>
+            <li>Interrupts</li>
+            <li>UART</li>
+            <li>DAC</li>
+            <li>MIDI</li>
+          </ul>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="more-midi">
+            <span class="label">Show details</span><span class="chev" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="more" id="more-midi">
+        <div class="more-inner">
+          <div class="build">
+            <figure class="build-photo">
+              <a href="images/midi-build.webp" target="_blank" rel="noopener"><img src="images/midi-build.webp" alt="Top-down photo of the real build: Nucleo board wired to the breadboard with the LED, button and buzzer" loading="lazy"></a>
+              <figcaption>The real build</figcaption>
+            </figure>
+            <div>
+              <h4>How it works</h4>
+              <ul class="features">
+                <li>Two ways to control it: type commands over a UART terminal (PLAY, PAUSE, STOP, NEXT), or use one button: press to play/pause, double-press to skip, hold to stop</li>
+                <li>Interrupt-driven, with debounced EXTI button interrupts and a SysTick timer firing every 10&nbsp;&micro;s to generate the audio</li>
+                <li>Mixes up to 5 notes into chords as square waves through the 12-bit DAC, with each note's velocity setting its volume</li>
+                <li>Custom MIDI parser for headers, variable-length delays, tempo changes and multiple tracks, timed so playback never drifts</li>
+                <li>Plays 5 songs, including Twinkle Twinkle, the Harry Potter theme and the Zelda theme. The LED shows the state: solid when playing, blinking when paused</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="card-top">
+        <div class="project-media shot">
+          <img class="focus-center" src="images/benchmark_yolo11s-pose.png" alt="yolo11s-pose tracking two fighters on the ground, with a skeleton and box on each" loading="lazy">
+        </div>
+        <div class="project-body">
+          <p class="project-meta">Personal project <span class="status"><span class="pulse" aria-hidden="true"></span>In progress</span></p>
+          <h3>MMA Vision</h3>
+          <p>Computer vision on MMA fight footage. It runs YOLO pose estimation live on whatever's playing on my screen, drawing a 17-point skeleton on every person in frame, and I'm teaching it to tell the two fighters apart from the referee, the corner crew and the crowd. The goal is to track both fighters through a whole fight and build per-fighter stats from their movement.</p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>YOLO</li>
+            <li>OpenCV</li>
+            <li>Pose estimation</li>
+            <li>Object tracking</li>
+          </ul>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="more-mma">
+            <span class="label">Show details</span><span class="chev" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="more" id="more-mma">
+        <div class="more-inner">
+          <h4>Live tracking</h4>
+          <div class="compare live">
+            <figure class="compare-view video-wrap">
+              <video class="live-video" muted playsinline preload="none" poster="images/mma-live-poster.webp" aria-label="Screen recording of yolo11n-pose tracking two fighters live, from standing through a takedown">
+                <source src="images/mma-live.webm" type="video/webm">
+                <source src="images/mma-live.mp4" type="video/mp4">
+              </video>
+              <button class="replay show" type="button" aria-label="Play clip">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-replay" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+                <span>Play</span>
+              </button>
+            </figure>
+            <div class="compare-side">
+              <p class="compare-note">A real, unedited screen recording: yolo11n-pose, the fast model I use for live feeds, following a QuickTime window and redrawing about 17 times a second on CPU.</p>
+              <p class="compare-note">It also shows the hard part. While they're standing it locks onto both fighters at about 0.9 confidence, but once the takedown starts their bodies overlap and it merges them into a single box. It also picks up people in the crowd. Keeping the two fighters separate through takedowns and scrambles, and ignoring everyone else, is what I'm working on now.</p>
+            </div>
+          </div>
+
+          <h4 class="spaced-lg">Compare models</h4>
+          <div class="compare" data-default="yolo11s-pose">
+            <figure class="compare-view">
+              <img src="images/benchmark_yolo11s-pose.png" alt="yolo11s-pose on the grappling frame" loading="lazy">
+            </figure>
+            <div class="compare-side">
+              <div class="compare-tabs" role="tablist" aria-label="Pose models">
+                <button type="button" role="tab" data-model="yolo11n-pose">yolo11n</button>
+                <button type="button" role="tab" data-model="yolo11s-pose">yolo11s</button>
+                <button type="button" role="tab" data-model="yolo26n-pose">yolo26n</button>
+                <button type="button" role="tab" data-model="yolo26s-pose">yolo26s</button>
+              </div>
+              <dl class="compare-stats">
+                <div><dt>Speed</dt><dd data-stat="ms"></dd></div>
+                <div><dt>FPS</dt><dd data-stat="fps"></dd></div>
+                <div><dt>Avg people found</dt><dd data-stat="people"></dd></div>
+                <div><dt>Avg keypoint confidence</dt><dd data-stat="conf"></dd></div>
+              </dl>
+              <p class="compare-note" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="bench-note">Same grappling frame for every model. Stats are averages over 200 frames at 640 px, CPU only (2019 Intel MacBook, no GPU).</p>
+
+          <div class="build">
+            <div>
+              <h4>Done so far</h4>
+              <ul class="features">
+                <li>Live screen capture: grabs a region of the screen or follows an app window like QuickTime using the macOS Quartz APIs, then runs pose inference on it in real time</li>
+                <li>Benchmarked four YOLO pose models for speed, people found and keypoint confidence. yolo11s-pose is the default since it's the most accurate in hard spots like grappling, and yolo11n-pose takes over for live feeds or slower computers, where its ~17 FPS keeps the video smooth</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Working on now</h4>
+              <ul class="features">
+                <li>Locking onto the two fighters with ByteTrack IDs and ignoring everyone else, so tracking holds up through camera cuts, clinches and fighters going out of view</li>
+                <li>Next: turning each fighter's keypoints into stats</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <footer>&copy; 2026 Harry Guiracoche</footer>
+  <script>
+    // Model comparison: numbers from runs/benchmark.csv
+    const MODELS = {
+      "yolo11n-pose": { ms: 57.6, fps: 17.4, people: 7.5, conf: 0.65,
+        note: "My pick for live feeds and slower computers, since it runs at about 17 FPS. On this frame it finds both fighters but adds a duplicate box on the bottom fighter, with low confidence (0.35 to 0.43)." },
+      "yolo11s-pose": { ms: 117.9, fps: 8.5, people: 8.4, conf: 0.62,
+        note: "My default, because it's the most accurate in hard spots like this one: one box per fighter at 0.74 to 0.75 confidence and a full skeleton on each. It runs at half the speed of the nano models, so for live feeds I switch to yolo11n." },
+      "yolo26n-pose": { ms: 58.1, fps: 17.2, people: 8.1, conf: 0.63,
+        note: "As fast as yolo11n, but it misses the top fighter completely and only finds one person." },
+      "yolo26s-pose": { ms: 111.2, fps: 9.0, people: 9.4, conf: 0.60,
+        note: "Highest confidence on this frame (0.76 to 0.77) and finds the most people overall, though the top fighter's skeleton gets tangled." }
+    };
+    document.querySelectorAll(".compare[data-default]").forEach(function (box) {
+      const img = box.querySelector(".compare-view img");
+      const tabs = box.querySelectorAll("[data-model]");
+      function show(name) {
+        const m = MODELS[name];
+        img.src = "images/benchmark_" + name + ".png";
+        img.alt = name + " on the grappling frame";
+        box.querySelector('[data-stat="ms"]').textContent = m.ms + " ms / frame";
+        box.querySelector('[data-stat="fps"]').textContent = m.fps.toFixed(1);
+        box.querySelector('[data-stat="people"]').textContent = m.people;
+        box.querySelector('[data-stat="conf"]').textContent = m.conf.toFixed(2);
+        box.querySelector(".compare-note").textContent = m.note;
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.model === name); });
+      }
+      tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.model); }); });
+      // preload the other frames so switching is instant
+      Object.keys(MODELS).forEach(function (n) { new Image().src = "images/benchmark_" + n + ".png"; });
+      show(box.dataset.default);
+    });
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Live clip: plays once, then shows a Replay button
+    function playFromStart(v) {
+      v.currentTime = 0;
+      v.play().catch(function () {});
+    }
+    document.querySelectorAll(".video-wrap").forEach(function (wrap) {
+      const v = wrap.querySelector("video");
+      const btn = wrap.querySelector(".replay");
+      const label = btn.querySelector("span");
+      function setButton(show, replay) {
+        btn.classList.toggle("show", show);
+        btn.classList.toggle("is-replay", replay);
+        label.textContent = replay ? "Replay" : "Play";
+        btn.setAttribute("aria-label", replay ? "Replay clip" : "Play clip");
+      }
+      v.addEventListener("play", function () { setButton(false, false); });
+      v.addEventListener("ended", function () { setButton(true, true); });
+      v.addEventListener("pause", function () { if (!v.ended) setButton(true, v.currentTime > 0); });
+      btn.addEventListener("click", function () { playFromStart(v); });
+      v.addEventListener("click", function () { if (v.paused) playFromStart(v); });
+    });
+
+    // Expand / collapse project cards
+    document.querySelectorAll(".project-card .toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const card = btn.closest(".project-card");
+        const open = card.classList.toggle("open");
+        // play the live clip once when its card opens, stop it when it closes
+        card.querySelectorAll(".live-video").forEach(function (v) {
+          if (open && !reduceMotion) { playFromStart(v); } else { v.pause(); }
+        });
+        btn.setAttribute("aria-expanded", open);
+        btn.querySelector(".label").textContent = open ? "Hide details" : "Show details";
+      });
+    });
+  </script>
 </body>
 </html>

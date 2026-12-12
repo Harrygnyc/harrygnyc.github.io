@@ -102,7 +102,75 @@
 
       <div class="more" id="more-midi">
         <div class="more-inner">
-          <div class="build">
+          <div class="listen-head">
+            <h4>Listen</h4>
+            <div class="volume">
+              <button class="vol-mute" type="button" aria-label="Mute">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="vol-wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="vol-x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <input class="vol-slider" type="range" min="0" max="100" step="1" value="40" aria-label="Volume">
+            </div>
+          </div>
+          <p class="listen-note">Recorded straight off the buzzer with my phone, so expect some room noise. Buzzers can sound sharp, so the clips start at a low volume.</p>
+          <ul class="tracks">
+            <li class="track" data-src="audio/midi-twinkle.mp3" data-key="twinkle">
+              <button class="track-play" type="button" aria-label="Play Twinkle Twinkle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="track-info">
+                <span class="track-title">Twinkle Twinkle</span>
+                <span class="track-sub">Single melody line</span>
+              </div>
+              <div class="wave" role="slider" tabindex="0" aria-label="Seek Twinkle Twinkle" aria-valuemin="0" aria-valuemax="10.4" aria-valuenow="0"></div>
+              <span class="track-time">0:10</span>
+            </li>
+            <li class="track" data-src="audio/midi-harry-potter.mp3" data-key="harry-potter">
+              <button class="track-play" type="button" aria-label="Play Harry Potter theme">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="track-info">
+                <span class="track-title">Harry Potter theme</span>
+                <span class="track-sub">Single melody line</span>
+              </div>
+              <div class="wave" role="slider" tabindex="0" aria-label="Seek Harry Potter theme" aria-valuemin="0" aria-valuemax="13.2" aria-valuenow="0"></div>
+              <span class="track-time">0:13</span>
+            </li>
+            <li class="track" data-src="audio/midi-twinkle-chords.mp3" data-key="twinkle-chords">
+              <button class="track-play" type="button" aria-label="Play Twinkle, 3-chord">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="track-info">
+                <span class="track-title">Twinkle, 3-chord</span>
+                <span class="track-sub">Three notes at once</span>
+              </div>
+              <div class="wave" role="slider" tabindex="0" aria-label="Seek Twinkle, 3-chord" aria-valuemin="0" aria-valuemax="10.4" aria-valuenow="0"></div>
+              <span class="track-time">0:10</span>
+            </li>
+            <li class="track" data-src="audio/midi-zelda.mp3" data-key="zelda">
+              <button class="track-play" type="button" aria-label="Play Zelda theme">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="track-info">
+                <span class="track-title">Zelda theme</span>
+                <span class="track-sub">5 tracks at once</span>
+              </div>
+              <div class="wave" role="slider" tabindex="0" aria-label="Seek Zelda theme" aria-valuemin="0" aria-valuemax="12.0" aria-valuenow="0"></div>
+              <span class="track-time">0:12</span>
+            </li>
+            <li class="track" data-src="audio/midi-game-of-thrones.mp3" data-key="game-of-thrones">
+              <button class="track-play" type="button" aria-label="Play Game of Thrones">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="track-info">
+                <span class="track-title">Game of Thrones</span>
+                <span class="track-sub">Up to 17 notes, only 5 slots</span>
+              </div>
+              <div class="wave" role="slider" tabindex="0" aria-label="Seek Game of Thrones" aria-valuemin="0" aria-valuemax="12.0" aria-valuenow="0"></div>
+              <span class="track-time">0:12</span>
+            </li>
+          </ul>
+
+          <div class="build spaced-top">
             <figure class="build-photo">
               <a href="images/midi-build.webp" target="_blank" rel="noopener"><img src="images/midi-build.webp" alt="Top-down photo of the real build: Nucleo board wired to the breadboard with the LED, button and buzzer" loading="lazy"></a>
               <figcaption>The real build</figcaption>
@@ -265,12 +333,117 @@
       v.addEventListener("click", function () { if (v.paused) playFromStart(v); });
     });
 
+    // MIDI clips: one audio element per track, only one plays at a time
+    const PEAKS = {"twinkle": [0.68, 0.78, 0.75, 0.74, 0.7, 0.7, 0.64, 0.79, 0.72, 0.73, 0.76, 0.79, 0.78, 0.81, 0.95, 0.94, 0.92, 0.89, 0.9, 0.91, 0.75, 0.61, 0.6, 0.6, 0.6, 0.59, 0.56, 0.94, 0.99, 0.99, 0.97, 0.99, 0.99, 0.94, 0.85, 0.92, 0.91, 0.82, 0.82, 0.82, 0.83, 0.99, 1.0, 0.97, 0.93, 0.95, 0.91, 0.98, 0.77, 0.54, 0.46, 0.62, 0.58, 0.44, 0.29, 0.18], "harry-potter": [0.33, 0.41, 0.45, 0.78, 0.91, 0.95, 0.43, 0.41, 0.43, 0.45, 0.27, 0.27, 0.26, 0.25, 0.84, 0.83, 0.83, 0.83, 0.78, 0.35, 0.62, 0.8, 0.79, 0.32, 0.32, 0.49, 0.57, 0.35, 0.35, 0.35, 0.36, 0.36, 0.37, 0.38, 0.39, 0.39, 0.39, 0.62, 0.88, 0.87, 0.4, 0.41, 0.41, 0.71, 1.0, 1.0, 0.99, 0.76, 0.56, 0.49, 0.49, 0.38, 0.43, 0.39, 0.27, 0.12], "twinkle-chords": [0.38, 0.48, 0.52, 0.55, 0.53, 0.51, 0.71, 0.59, 0.57, 0.59, 0.49, 0.42, 0.42, 0.6, 0.63, 0.65, 0.64, 0.59, 0.58, 0.61, 1.0, 0.38, 0.39, 0.43, 0.47, 0.54, 0.53, 0.45, 0.49, 0.49, 0.49, 0.53, 0.5, 0.91, 0.5, 0.47, 0.45, 0.46, 0.45, 0.45, 0.83, 0.7, 0.68, 0.63, 0.65, 0.72, 0.66, 0.86, 0.39, 0.39, 0.41, 0.41, 0.34, 0.28, 0.15, 0.12], "zelda": [0.64, 0.72, 0.66, 0.72, 0.78, 0.69, 0.63, 0.63, 0.77, 0.59, 0.65, 0.69, 0.78, 0.72, 0.75, 0.72, 0.73, 0.6, 0.71, 0.68, 0.79, 0.76, 0.69, 0.66, 0.66, 0.65, 0.65, 0.85, 0.72, 0.86, 0.89, 0.77, 0.71, 0.79, 0.84, 0.82, 0.85, 0.69, 0.65, 0.54, 0.58, 0.58, 0.59, 0.66, 0.63, 0.59, 0.63, 0.58, 0.56, 0.52, 0.57, 0.61, 1.0, 0.77, 0.52, 0.14], "game-of-thrones": [0.55, 0.6, 0.63, 0.6, 0.57, 0.57, 0.61, 0.65, 0.61, 0.64, 0.64, 0.62, 0.64, 0.79, 0.94, 1.0, 0.83, 0.86, 0.59, 0.61, 0.61, 0.61, 0.65, 0.73, 0.73, 0.75, 0.8, 0.78, 0.61, 0.67, 0.74, 0.72, 0.69, 0.76, 0.75, 0.81, 0.84, 0.84, 0.71, 0.75, 0.68, 0.67, 0.72, 0.73, 0.66, 0.62, 0.61, 0.73, 0.64, 0.65, 0.65, 0.65, 0.69, 0.49, 0.35, 0.19]};
+    const tracks = [];
+    // shared volume: starts low, remembered between visits
+    let volume = 0.4, muted = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem("midiVolume") || "null");
+      if (saved) { volume = Math.min(1, Math.max(0, saved.v)); muted = !!saved.m; }
+    } catch (e) {}
+    const slider = document.querySelector(".vol-slider");
+    const muteBtn = document.querySelector(".vol-mute");
+    function level() { return muted ? 0 : volume; }
+    function applyVolume() {
+      tracks.forEach(function (a) { if (!a._fading) a.volume = level(); });
+      if (slider) {
+        slider.value = Math.round((muted ? 0 : volume) * 100);
+        slider.style.setProperty("--fill", slider.value + "%");
+      }
+      if (muteBtn) {
+        const off = muted || volume === 0;
+        muteBtn.classList.toggle("is-muted", off);
+        muteBtn.setAttribute("aria-label", off ? "Unmute" : "Mute");
+      }
+      try { localStorage.setItem("midiVolume", JSON.stringify({ v: volume, m: muted })); } catch (e) {}
+    }
+    if (slider) slider.addEventListener("input", function () {
+      volume = slider.value / 100; muted = volume === 0 ? muted : false; applyVolume();
+    });
+    if (muteBtn) muteBtn.addEventListener("click", function () {
+      if (volume === 0) { volume = 0.4; muted = false; } else { muted = !muted; }
+      applyVolume();
+    });
+    // some phones (iPhone) ignore page volume and only use the hardware buttons
+    const probe = new Audio(); probe.volume = 0.5;
+    if (probe.volume === 1) { const v = document.querySelector(".volume"); if (v) v.hidden = true; }
+
+    // fade in over 300 ms so a clip never starts abruptly
+    function fadeIn(a) {
+      const target = level(), start = performance.now();
+      a._fading = true; a.volume = 0;
+      (function step(now) {
+        const t = Math.min(1, (now - start) / 300);
+        a.volume = target * t;
+        if (t < 1 && !a.paused) requestAnimationFrame(step); else { a._fading = false; a.volume = level(); }
+      })(start);
+    }
+
+    document.querySelectorAll(".track").forEach(function (row) {
+      const audio = new Audio();
+      audio.preload = "none";
+      audio.src = row.dataset.src;
+      const btn = row.querySelector(".track-play");
+      const wave = row.querySelector(".wave");
+      const time = row.querySelector(".track-time");
+      const total = time.textContent;
+      // draw the waveform bars
+      (PEAKS[row.dataset.key] || []).forEach(function (p) {
+        const bar = document.createElement("span");
+        bar.style.height = Math.round(p * 100) + "%";
+        wave.appendChild(bar);
+      });
+      const bars = wave.querySelectorAll("span");
+      function fmt(t) { t = Math.max(0, Math.floor(t)); return "0:" + String(t).padStart(2, "0"); }
+      function paint() {
+        const frac = audio.duration ? audio.currentTime / audio.duration : 0;
+        const lit = Math.round(frac * bars.length);
+        bars.forEach(function (b, i) { b.classList.toggle("lit", i < lit); });
+        wave.setAttribute("aria-valuenow", audio.currentTime.toFixed(1));
+        time.textContent = audio.currentTime > 0 && !audio.ended ? fmt(audio.currentTime) : total;
+      }
+      function setPlaying(on) {
+        row.classList.toggle("playing", on);
+        btn.setAttribute("aria-label", (on ? "Pause " : "Play ") + row.querySelector(".track-title").textContent);
+      }
+      btn.addEventListener("click", function () {
+        if (audio.paused) {
+          tracks.forEach(function (t) { if (t !== audio) t.pause(); });
+          if (audio.ended) audio.currentTime = 0;
+          audio.play().then(function () { fadeIn(audio); }).catch(function () {});
+        } else {
+          audio.pause();
+        }
+      });
+      function seek(frac) {
+        const go = function () { audio.currentTime = frac * audio.duration; paint(); };
+        if (audio.duration) go(); else { audio.addEventListener("loadedmetadata", go, { once: true }); audio.load(); }
+      }
+      wave.addEventListener("click", function (e) {
+        const r = wave.getBoundingClientRect();
+        seek(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
+      });
+      wave.addEventListener("keydown", function (e) {
+        if (!audio.duration) return;
+        if (e.key === "ArrowRight") { audio.currentTime = Math.min(audio.duration, audio.currentTime + 1); paint(); e.preventDefault(); }
+        if (e.key === "ArrowLeft") { audio.currentTime = Math.max(0, audio.currentTime - 1); paint(); e.preventDefault(); }
+      });
+      audio.addEventListener("play", function () { setPlaying(true); });
+      audio.addEventListener("pause", function () { setPlaying(false); });
+      audio.addEventListener("ended", function () { setPlaying(false); paint(); });
+      audio.addEventListener("timeupdate", paint);
+      tracks.push(audio);
+    });
+    applyVolume();
+
     // Expand / collapse project cards
     document.querySelectorAll(".project-card .toggle").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const card = btn.closest(".project-card");
         const open = card.classList.toggle("open");
         // play the live clip once when its card opens, stop it when it closes
+        if (!open) card.querySelectorAll(".track.playing .track-play").forEach(function (b) { b.click(); });
         card.querySelectorAll(".live-video").forEach(function (v) {
           if (open && !reduceMotion) { playFromStart(v); } else { v.pause(); }
         });
